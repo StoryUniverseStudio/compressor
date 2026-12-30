@@ -1,0 +1,25 @@
+{
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "schema": 1,
+  "name": "compressor",
+  "title": "Compressor",
+  "description": "One adjustable fridge compressor for Blender: a sealed steel case on rubber feet, with a starter box and pipes.",
+  "version": "1.0.0",
+  "type": "model",
+  "license": "CC0-1.0",
+  "repository": "https://github.com/StoryUniverseStudio/compressor",
+  "tags": [
+    "appliance",
+    "compressor",
+    "fridge",
+    "machine",
+    "mechanical",
+    "metal",
+    "modern",
+    "motor"
+  ],
+  "thumbnail": "images/thumbnail.jpg",
+  "blender": {
+    "tested": "5.3"
+  }
+}
