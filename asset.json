@@ -1,25 +1,73 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.7.1/asset.schema.json",
   "schema": 1,
   "name": "compressor",
   "title": "Compressor",
   "description": "One adjustable fridge compressor for Blender: a sealed steel case on rubber feet, with a starter box and pipes.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/compressor",
-  "tags": [
-    "appliance",
-    "compressor",
-    "fridge",
-    "machine",
-    "mechanical",
-    "metal",
-    "modern",
-    "motor"
-  ],
+  "tags": ["appliance", "compressor", "fridge", "machine", "mechanical", "metal", "modern", "motor"],
   "thumbnail": "images/thumbnail.jpg",
-  "blender": {
-    "tested": "5.3"
+  "blender": {"tested": "5.3"},
+  "presets": [
+    {"id": "compressor-150", "name": "Compressor 150", "offer": {"kind": "node_group", "name": "Compressor"}, "settings": {"Seed": 1}},
+    {
+      "id": "compressor-200",
+      "name": "Compressor 200",
+      "offer": {"kind": "node_group", "name": "Compressor"},
+      "settings": {"Seed": 2, "Width": 0.21, "Depth": 0.16, "Height": 0.2}
+    },
+    {
+      "id": "compressor-150-without-pipes",
+      "name": "Compressor 150 without pipes",
+      "offer": {"kind": "node_group", "name": "Compressor"},
+      "settings": {"Seed": 3, "Pipes": 0.0}
+    }
+  ],
+  "interface": {
+    "offers": [
+      {
+        "name": "Compressor",
+        "kind": "node_group",
+        "file": "Compressor.blend",
+        "settings": [
+          {"name": "Width", "type": "number", "unit": "m", "default": 0.165, "min": 0.08, "max": 0.4},
+          {"name": "Depth", "type": "number", "unit": "m", "default": 0.13, "min": 0.08, "max": 0.4},
+          {"name": "Height", "type": "number", "unit": "m", "default": 0.15, "min": 0.08, "max": 0.5, "description": "With its feet"},
+          {
+            "name": "Pipes",
+            "type": "number",
+            "unit": "m",
+            "default": 0.05,
+            "min": 0.0,
+            "max": 0.3,
+            "description": "How far the pipes stick out"
+          },
+          {"name": "Seed", "type": "integer", "default": 1, "min": 0, "max": 100000},
+          {
+            "name": "Dust",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.5,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "On top, for materials that show dirt"
+          },
+          {"name": "Edge wear", "type": "number", "unit": "factor", "default": 0.3, "min": 0.0, "max": 1.0},
+          {
+            "name": "Detail",
+            "type": "choice",
+            "default": "Hero",
+            "choices": ["Hero", "Standard", "Background"],
+            "description": "Hero for close-ups, Standard for a few metres away, Background for filling a scene"
+          }
+        ],
+        "slots": ["Case", "Rubber", "Plastic", "Pipe"],
+        "attributes": ["UVMap", "grime", "wear"]
+      },
+      {"name": "Compressor", "kind": "object", "file": "Compressor.blend"}
+    ]
   }
 }
